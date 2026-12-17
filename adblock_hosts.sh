@@ -1,4 +1,5 @@
-#!/bin/sh -e
+#!/usr/bin/env sh
+set -e
 
 # Script was created by Greenboots on 03/29/2026, 20:12.
 # "Integrated" adblock using hosts file.
