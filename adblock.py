@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
+from pathlib import Path
+
 import os
 import time
 import argparse
+import json
+import request
+import sys
 
 def checkCache(filepath):
     # Note that the number below is in MINUTES
@@ -36,8 +41,28 @@ def parseArgs():
 
     return parser.parse_args()
 
+def fetchSource(listSources):
+    tempFolder = Path(__file__).resolve().parent
+    tempFile = (tempFolder / "cacheFileAdBlocker.txt")
+
+    # Be sure that the cache is cleaned
+    Path.unlink(missing_ok=True)
+
+    try:
+        for source in listSources:
+            response = requests.get(source)
+            response.raise_for_status()
+
+            if response.status == 200:
+                with open(tempFile, 'a') as file:
+                    file.write(response.text + '\n')
+
+    except Exception as error:
+        print("An error occurred:", error)
+        sys.exit(1)
+
 def main():
-    parseArgs()
+    optionArgs = parseArgs()
 
 if __name__ == "__main__":
     main()
