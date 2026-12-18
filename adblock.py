@@ -3,7 +3,7 @@ import os
 import time
 import argparse
 
-def calcTime(filepath):
+def checkCache(filepath):
     # Note that the number below is in MINUTES
     # Feel free to modify it!
     timeExpire = 15
@@ -25,14 +25,21 @@ def calcTime(filepath):
 def parseArgs():
     parser = argparse.ArgumentParser()
 
-    parser.add_argument('-a')
-    parser.add_argument('-d')
-    parser.add_argument('-u')
+    optionSelect = parser.add_mutually_exclusive_group(required=True)
+
+    optionSelect.add_argument('-a', '--activate',
+                              action='store_true')
+
+    optionSelect.add_argument('-d', '--deactivate',
+                              action='store_true')
+
+    optionSelect.add_argument('-u', '--update',
+                              action='store_true')
 
     return parser.parse_args()
 
 def main():
-    pass
+    parseArgs()
 
 if __name__ == "__main__":
     main()
