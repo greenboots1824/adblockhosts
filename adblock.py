@@ -15,8 +15,6 @@ def checkCache(filepath):
 
     calcResult = actualTime - ctimeFile 
 
-    print(f"TTL: {TTL}\ncalcResult: {calcResult}")
-
     if calcResult > TTL:
         return True
     else:
