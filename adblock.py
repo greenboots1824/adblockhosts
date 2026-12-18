@@ -36,11 +36,5 @@ def calcTime(filepath):
 def main():
     #parseArgs()
 
-    import sys
-
-    checkCache = calcTime(sys.argv[1])
-
-    print(checkCache)
-
 if __name__ == "__main__":
     main()
