@@ -5,23 +5,42 @@ import argparse
 
 def calcTime(filepath):
     # TTL = Time To Live
+    
+    # Formula:
+    # x * 60
+    # X is the time in minutes
+
+    TTL = 15 * 60 # By default, TTL is 15 minutes
 
     ctimeFile = os.path.getctime(filepath)
     actualTime = time.time()
 
-    return ctimeFile - actualTime
+    calcResult = ctimeFile - actualTime
 
-def parseArgs():
-    parser = argparse.ArgumentParser()
+    print(f"TTL: {TTL}\ncalcResult: {calcResult}")
 
-    parser.add_argument('-a')
-    parser.add_argument('-d')
-    parser.add_argument('-u')
+    if calcResult > TTL:
+        return True
+    else:
+        return False
 
-    return parser.parse_args()
+#def parseArgs():
+#    parser = argparse.ArgumentParser()
+#
+#    parser.add_argument('-a')
+#    parser.add_argument('-d')
+#    parser.add_argument('-u')
+#
+#    return parser.parse_args()
 
 def main():
-    parseArgs()
+    #parseArgs()
+
+    import sys
+
+    checkCache = calcTime(sys.argv[1])
+
+    print(checkCache)
 
 if __name__ == "__main__":
     main()
