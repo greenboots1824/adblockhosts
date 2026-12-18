@@ -4,12 +4,11 @@ import time
 import argparse
 
 def calcTime(filepath):
-    # Formula:
-    # x * 60
-    # X is the time in minutes
-
+    # Note that the number below is in MINUTES
+    # Feel free to modify it!
     timeExpire = 15
-    TTL = timeExpire * 60 # By default, TTL is 15 minutes
+
+    TTL = timeExpire * 60
 
     ctimeFile = os.path.getctime(filepath)
     actualTime = time.time()
