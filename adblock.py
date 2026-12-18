@@ -15,7 +15,7 @@ def calcTime(filepath):
     ctimeFile = os.path.getctime(filepath)
     actualTime = time.time()
 
-    calcResult = ctimeFile - actualTime
+    calcResult = actualTime - ctimeFile 
 
     print(f"TTL: {TTL}\ncalcResult: {calcResult}")
 
