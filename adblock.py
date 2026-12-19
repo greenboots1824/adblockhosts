@@ -6,7 +6,7 @@ import platform
 import time
 import argparse
 import json
-import requests
+import urllib.request
 import sys
 
 def checkCache(filepath):
@@ -70,12 +70,20 @@ def fetchSource(listSources):
 
     try:
         for source in listSources:
-            response = requests.get(source)
-            response.raise_for_status()
+            with urllib.request.urlopen(source) as response:
+                statusCode = response.status
 
-            if response.status == 200:
-                with open(tempFile, 'a') as file:
-                    file.write(response.text + '\n')
+                match statusCode:
+                    case 200:
+                        contentUrl = response.read().decode('utf-8')
+
+                        with open(tempFile, 'a', encoding='utf-8') as file:
+                            file.write(contentUrl + '\n')
+                    case _:
+                        print("[fetchSource] it wasn't possible fetch the source:", statusCode)
+                        print("Fetching the next...")
+
+                        continue
 
     except Exception as error:
         print("[fetchSource] An error occurred:", error)
@@ -83,7 +91,6 @@ def fetchSource(listSources):
 
 def main():
     optionArgs = parseArgs()
-
     etcPath = getEtc()
 
 if __name__ == "__main__":
