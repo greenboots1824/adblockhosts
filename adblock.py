@@ -2,10 +2,11 @@
 from pathlib import Path
 
 import os
+import platform
 import time
 import argparse
 import json
-import request
+import requests
 import sys
 
 def checkCache(filepath):
@@ -41,6 +42,25 @@ def parseArgs():
 
     return parser.parse_args()
 
+def getEtc():
+    try:
+        systemHost = platform.system()
+
+        match systemHost:
+            case 'Windows':
+                etcPath = Path(f'{os.environ['SYSTEMROOT']}/System32/Drivers/etc')
+            case 'Linux':
+                etcPath = Path('/etc')
+            case _: # Unknown
+                print("[modifyHosts] unknown OS")
+                sys.exit(1)
+
+        return etcPath
+ 
+    except Exception as error:
+        print("[modifyHosts] An error occurred:", error)
+        sys.exit(1)
+
 def fetchSource(listSources):
     tempFolder = Path(__file__).resolve().parent
     tempFile = (tempFolder / "cacheFileAdBlocker.txt")
@@ -58,11 +78,13 @@ def fetchSource(listSources):
                     file.write(response.text + '\n')
 
     except Exception as error:
-        print("An error occurred:", error)
+        print("[fetchSource] An error occurred:", error)
         sys.exit(1)
 
 def main():
     optionArgs = parseArgs()
+
+    etcPath = getEtc()
 
 if __name__ == "__main__":
     main()
