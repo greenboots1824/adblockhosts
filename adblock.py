@@ -9,6 +9,11 @@ import json
 import urllib.request
 import sys
 
+baseDir = Path(__file__).resolve().parent
+
+hostsFile = etcPath / 'hosts'
+hostsTemp = etcPath / 'hosts.backup'
+
 def checkCache(filepath):
     # Note that the number below is in MINUTES
     # Feel free to modify it!
@@ -28,15 +33,12 @@ def checkCache(filepath):
 
 def parseArgs():
     parser = argparse.ArgumentParser()
-
     optionSelect = parser.add_mutually_exclusive_group(required=True)
 
     optionSelect.add_argument('-a', '--activate',
                               action='store_true')
-
     optionSelect.add_argument('-d', '--deactivate',
                               action='store_true')
-
     optionSelect.add_argument('-u', '--update',
                               action='store_true')
 
@@ -62,7 +64,7 @@ def getEtc():
         sys.exit(1)
 
 def fetchSource(listSources):
-    tempFolder = Path(__file__).resolve().parent
+    tempFolder = baseDir # The cache path is the same of the program :^
     tempFile = (tempFolder / "cacheFileAdBlocker.txt")
 
     # Be sure that the cache is cleaned
@@ -87,11 +89,18 @@ def fetchSource(listSources):
 
     except Exception as error:
         print("[fetchSource] An error occurred:", error)
-        sys.exit(1)
+        sys.exit(1) 
 
 def main():
-    optionArgs = parseArgs()
+    optArgs = parseArgs()
     etcPath = getEtc()
+
+    if optArgs.activate:
+        pass
+    elif optArgs.deactivate:
+        pass
+    elif optArgs.update:
+        pass
 
 if __name__ == "__main__":
     main()
