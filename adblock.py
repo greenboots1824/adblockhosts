@@ -69,6 +69,7 @@ def fetchSource(listSources):
     tempFile = (tempFolder / "cacheFileAdBlocker.txt")
 
     cacheStatus = checkCache(tempFile)
+    sourcesTotal = len(listSources)
 
     if cacheStatus is True:
         print("[*] Cleaning the old cache...", end='')
@@ -76,13 +77,14 @@ def fetchSource(listSources):
         print("OK!")
     elif cacheStatus is None:
         print("[!] The cache file wasn't found...")
-        print("[*] Creating a new...")
+        print("[*] Creating a new cache file...")
     else:
         print("[*] Cache will be used!")
         return None
 
     try:
-        for source in listSources:
+        for num, source in enumerate(listSources, start=1):
+            print(f"[*] Fetching {num}/{sourcesTotal}...", end='')
             with urllib.request.urlopen(source) as response:
                 statusCode = response.status
 
@@ -92,7 +94,10 @@ def fetchSource(listSources):
 
                         with open(tempFile, 'a', encoding='utf-8') as file:
                             file.write(contentUrl + '\n')
+
+                        print("OK!")
                     case _:
+                        print("ERROR!")
                         print("[fetchSource] it wasn't possible fetch the source:", statusCode)
                         print("Fetching the next...")
 
@@ -107,11 +112,14 @@ def getUrlList():
     fileSources = (baseDir / fileName)
 
     try:
+        print(f"[*] Opening {fileSources.name}...")
         with open(fileSources, 'r') as file:
+            print("[*] Getting the URLs...", end='')
             dataJson = list(set(json.load(file)['hosts']))
+            print("OK!")
 
         if not dataJson:
-            print("It doesn't has any mirror")
+            print("[E] It doesn't has any mirror")
             sys.exit(1)
 
         return dataJson
