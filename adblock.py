@@ -16,18 +16,21 @@ def checkCache(filepath):
     # Note that the number below is in MINUTES
     # Feel free to modify it!
     timeExpire = 15
-
     TTL = timeExpire * 60
 
-    ctimeFile = os.path.getctime(filepath)
-    actualTime = time.time()
+    try:
+        ctimeFile = os.path.getctime(filepath)
+        actualTime = time.time()
 
-    calcResult = actualTime - ctimeFile 
+        calcResult = actualTime - ctimeFile 
 
-    if calcResult > TTL:
-        return True
-    else:
-        return False
+        if calcResult > TTL:
+            return True
+        else:
+            return False
+
+    except FileNotFoundError:
+        return None
 
 def parseArgs():
     parser = argparse.ArgumentParser()
