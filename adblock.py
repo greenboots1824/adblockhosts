@@ -66,7 +66,7 @@ def fetchSource(listSources):
     tempFile = (tempFolder / "cacheFileAdBlocker.txt")
 
     # Be sure that the cache is cleaned
-    Path.unlink(missing_ok=True)
+    tempFile.unlink(missing_ok=True)
 
     try:
         for source in listSources:
