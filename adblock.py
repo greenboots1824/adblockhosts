@@ -8,6 +8,7 @@ import argparse
 import json
 import urllib.request
 import sys
+import hashlib
 
 baseDir = Path(__file__).resolve().parent
 
@@ -90,6 +91,16 @@ def fetchSource(listSources):
     except Exception as error:
         print("[fetchSource] An error occurred:", error)
         sys.exit(1) 
+
+def getHash(filePath):
+    try:
+        with open(filePath, 'rb') as file:
+            digest = hashlib.file_digest(file, "sha256")
+
+        return digest.hexdigest()
+    except Exception as error:
+        print("[getHash] An error occurred:", error)
+        sys.exit(1)
 
 def main():
     optArgs = parseArgs()
