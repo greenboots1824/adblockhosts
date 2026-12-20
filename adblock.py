@@ -12,9 +12,6 @@ import hashlib
 
 baseDir = Path(__file__).resolve().parent
 
-hostsFile = etcPath / 'hosts'
-hostsTemp = etcPath / 'hosts.backup'
-
 def checkCache(filepath):
     # Note that the number below is in MINUTES
     # Feel free to modify it!
@@ -122,6 +119,9 @@ def getHash(filePath):
 def main():
     optArgs = parseArgs()
     etcPath = getEtc()
+
+    hostsFile = etcPath / 'hosts'
+    hostsTemp = etcPath / 'hosts.backup'
 
     if optArgs.activate:
         pass
