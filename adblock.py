@@ -92,6 +92,23 @@ def fetchSource(listSources):
         print("[fetchSource] An error occurred:", error)
         sys.exit(1) 
 
+def getUrlList():
+    fileName = 'mirrors.json' # Default name
+    fileSources = (baseDir / fileName)
+
+    try:
+        with open(fileSources, 'r') as file:
+            dataJson = json.load(file)['hosts']
+
+        if not dataJson:
+            print("It doesn't has any mirror")
+            sys.exit(1)
+
+        return dataJson
+    except Exception as error:
+        print("An error occurred at getUrlList:", error)
+        sys.exit(1)
+
 def getHash(filePath):
     try:
         with open(filePath, 'rb') as file:
