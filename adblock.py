@@ -68,7 +68,18 @@ def fetchSource(listSources):
     tempFolder = baseDir # The cache path is the same of the program :^
     tempFile = (tempFolder / "cacheFileAdBlocker.txt")
 
-    tempFile.unlink(missing_ok=True) # Be sure the cache is cleaned
+    cacheStatus = checkCache(tempFile)
+
+    if cacheStatus is True:
+        print("[*] Cleaning the old cache...", end='')
+        tempFile.unlink(missing_ok=True) # Be sure the cache is cleaned
+        print("OK!")
+    elif cacheStatus is None:
+        print("[!] The cache file wasn't found...")
+        print("[*] Creating a new...")
+    else:
+        print("[*] Cache will be used!")
+        return None
 
     try:
         for source in listSources:
