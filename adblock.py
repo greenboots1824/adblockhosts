@@ -95,7 +95,7 @@ def getUrlList():
 
     try:
         with open(fileSources, 'r') as file:
-            dataJson = json.load(file)['hosts']
+            dataJson = list(set(json.load(file)['hosts']))
 
         if not dataJson:
             print("It doesn't has any mirror")
