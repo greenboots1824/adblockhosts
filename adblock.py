@@ -46,6 +46,8 @@ def parseArgs():
                               action='store_true')
     optionSelect.add_argument('-u', '--update',
                               action='store_true')
+    optionSelect.add_argument('-c', '--clean',
+                              action='store_true')
 
     return parser.parse_args()
 
@@ -151,6 +153,13 @@ def main():
         pass
     elif optArgs.update:
         pass
+    elif optArgs.clean:
+        if tempFile.exists():
+            print("[*] Cleaning the cache...", end='')
+            tempFile.unlink(missing_ok=True)
+            print("OK!")
+        else:
+            print("[!] The cache file doesn't exists")
 
 if __name__ == "__main__":
     main()
