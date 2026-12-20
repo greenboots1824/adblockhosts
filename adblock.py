@@ -12,6 +12,10 @@ import hashlib
 
 baseDir = Path(__file__).resolve().parent
 
+# FetchSource variables
+tempFolder = baseDir # The cache path is the same of the program :^
+tempFile = (tempFolder / "cacheFileAdBlocker.txt")
+
 def checkCache(filepath):
     # Note that the number below is in MINUTES
     # Feel free to modify it!
@@ -65,9 +69,6 @@ def getEtc():
         sys.exit(1)
 
 def fetchSource(listSources):
-    tempFolder = baseDir # The cache path is the same of the program :^
-    tempFile = (tempFolder / "cacheFileAdBlocker.txt")
-
     cacheStatus = checkCache(tempFile)
     sourcesTotal = len(listSources)
 
